@@ -12,6 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import com.moussa79m.ecommerce_app.ui.Pages.CategoryProductPage
+import com.moussa79m.ecommerce_app.ui.Pages.ProductDetailsPage
 import com.moussa79m.ecommerce_app.ui.Screens.AuthScreen
 import com.moussa79m.ecommerce_app.ui.Screens.LoginScreen
 import com.moussa79m.ecommerce_app.ui.Screens.SignupScreen
@@ -27,9 +28,15 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         composable("SignupScreen") { SignupScreen(navController) }
         composable("LoginScreen") { LoginScreen(navController) }
         composable("HomeScreen") { HomeScreen(navController = navController) }
+
         composable("category-products/{categoryId}") {
             var categoryId=it.arguments?.getString("categoryId")
             CategoryProductPage(modifier,categoryId?:"") }
+
+        composable("product-details/{productId}") {backStackEntry->
+            val productId=backStackEntry.arguments?.getString("productId")
+            ProductDetailsPage(modifier,productId?:"")
+        }
 
     }
 }

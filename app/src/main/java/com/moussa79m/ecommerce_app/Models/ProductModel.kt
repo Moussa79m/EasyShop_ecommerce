@@ -9,5 +9,6 @@ data class ProductModel(
     val category: String = "",
     val stock: Int = 0,
     val isActive: Boolean = false ,
-    val images: List<String> = emptyList()
+    val images: List<String> = emptyList(),
+    val otherDetails: Map<String, String> =mapOf()
 )

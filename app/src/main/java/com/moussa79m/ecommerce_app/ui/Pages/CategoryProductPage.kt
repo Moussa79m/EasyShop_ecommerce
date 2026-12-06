@@ -2,7 +2,9 @@ package com.moussa79m.ecommerce_app.ui.Pages
 
 import android.graphics.Paint.Align
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -38,7 +40,7 @@ fun CategoryProductPage(modifier: Modifier = Modifier, categoryId: String) {
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     val resultList = task.result.documents.mapNotNull { doc ->
-                        doc.toObject(ProductModel::class.java)
+                        doc.toObject(ProductModel::class.java)?.copy(id = doc.id)
                     }
                     productList.value = resultList
                 }
@@ -54,7 +56,8 @@ fun CategoryProductPage(modifier: Modifier = Modifier, categoryId: String) {
         ) {
             items(productList.value) { item ->
                 ProductItemView(product = item)
-            }
+
         }
     }
+}
 
