@@ -4,10 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -27,6 +29,7 @@ import com.google.firebase.firestore.firestore
 import com.moussa79m.ecommerce_app.Models.ProductModel
 import com.moussa79m.ecommerce_app.Models.UserModel
 import com.moussa79m.ecommerce_app.ui.Components.CartItemView
+import com.moussa79m.ecommerce_app.ui.GlobalNavigation
 
 @Composable
 fun CartPage(modifier: Modifier = Modifier) {
@@ -53,7 +56,7 @@ fun CartPage(modifier: Modifier = Modifier) {
         }
     }
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(14.dp),
 //        horizontalAlignment = Alignment.CenterHorizontally,
@@ -68,7 +71,7 @@ fun CartPage(modifier: Modifier = Modifier) {
             )
         )
         Spacer(modifier= Modifier.height(12.dp))
-        LazyColumn(modifier = Modifier.weight(1f)) {
+        LazyColumn(modifier = Modifier.fillMaxWidth()) {
             // تمرير key = { it.first } ضروري جداً لربط كل عنصر بالـ productId الخاص به
             items(userModel.value.cartItems.toList(),
                 key = {it.first}){
@@ -76,6 +79,12 @@ fun CartPage(modifier: Modifier = Modifier) {
                 CartItemView(productId = productId, quantity = quantity)
 
             }
+        }
+        Spacer(modifier= Modifier.height(12.dp))
+        Button(onClick = {
+            GlobalNavigation.navController.navigate("CheckoutPage")
+        },modifier= Modifier.fillMaxWidth().height(50.dp)) {
+            Text(text = "Checkout", fontSize = 16.sp)
         }
 
     }

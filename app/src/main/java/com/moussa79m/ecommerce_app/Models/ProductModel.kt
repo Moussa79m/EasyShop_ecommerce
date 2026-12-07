@@ -1,6 +1,9 @@
 package com.moussa79m.ecommerce_app.Models
 
+import com.google.firebase.firestore.DocumentId
+
 data class ProductModel(
+    @DocumentId
     val id: String = "",
     val title: String = "",
     val description: String = "",
